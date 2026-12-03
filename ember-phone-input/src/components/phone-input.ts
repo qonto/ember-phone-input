@@ -1,6 +1,5 @@
 import { action } from '@ember/object';
 import { assert } from '@ember/debug';
-import { inject as service } from '@ember/service';
 import { isPresent } from '@ember/utils';
 import Component from '@glimmer/component';
 import type Owner from '@ember/owner';
@@ -65,7 +64,7 @@ export interface PhoneInputSignature {
   @public
 */
 export default class PhoneInputComponent extends Component<PhoneInputSignature> {
-  @service declare phoneInput: PhoneInputService;
+  phoneInput: PhoneInputService;
 
   isLoadingIntlTelInput = false;
   type = 'tel';
@@ -74,6 +73,8 @@ export default class PhoneInputComponent extends Component<PhoneInputSignature> 
 
   constructor(owner: Owner, args: PhoneInputArgs) {
     super(owner, args);
+
+    this.phoneInput = owner.lookup('service:phone-input') as PhoneInputService;
 
     /**
      * You have to implement this function to update the `number`.
